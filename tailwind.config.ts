@@ -65,6 +65,12 @@ export default {
           border: 'hsl(var(--sidebar-border))',
           ring: 'hsl(var(--sidebar-ring))',
         },
+        severity: {
+          critical: 'hsl(var(--severity-critical))',
+          high: 'hsl(var(--severity-high))',
+          medium: 'hsl(var(--severity-medium))',
+          low: 'hsl(var(--severity-low))',
+        },
       },
       borderRadius: {
         lg: 'var(--radius)',
