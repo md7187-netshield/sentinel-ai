@@ -2,6 +2,8 @@ import type {Metadata} from 'next';
 import './globals.css';
 import {SidebarProvider} from '@/components/ui/sidebar';
 import {AppSidebar} from '@/components/layout/app-sidebar';
+import {OfflineFallback} from '@/components/OfflineFallback';
+import {Toaster} from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
   title: 'SentinelAI | Advanced Cybersecurity Intelligence',
@@ -22,13 +24,16 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased bg-background text-foreground">
         <SidebarProvider>
-          <div className="flex min-h-screen w-full">
+          <div className="flex min-h-screen w-full relative">
             <AppSidebar />
             <main className="flex-1 overflow-auto">
               {children}
             </main>
+            {/* Global Offline Fallback Overlay */}
+            <OfflineFallback />
           </div>
         </SidebarProvider>
+        <Toaster />
       </body>
     </html>
   );
