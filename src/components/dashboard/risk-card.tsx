@@ -19,21 +19,30 @@ export function RiskCard({ title, value, trend, icon: Icon, severity, className 
     critical: "text-severity-critical bg-severity-critical/10",
   };
 
+  const borderColors = {
+    low: "border-l-severity-low hover:border-severity-low/50",
+    medium: "border-l-severity-medium hover:border-severity-medium/50",
+    high: "border-l-severity-high hover:border-severity-high/50",
+    critical: "border-l-severity-critical hover:border-severity-critical/50",
+  };
+
   return (
-    <Card className={cn("overflow-hidden border-l-4", {
-      "border-l-severity-low": severity === "low",
-      "border-l-severity-medium": severity === "medium",
-      "border-l-severity-high": severity === "high",
-      "border-l-severity-critical": severity === "critical",
-    }, className)}>
+    <Card className={cn(
+      "overflow-hidden border-l-4 hover-lift group premium-card", 
+      borderColors[severity],
+      className
+    )}>
       <CardHeader className="flex flex-row items-center justify-between pb-2">
         <CardTitle className="text-sm font-medium text-muted-foreground uppercase tracking-wider">{title}</CardTitle>
-        <div className={cn("p-2 rounded-full", severityColors[severity])}>
+        <div className={cn(
+          "p-2 rounded-full transition-transform duration-300 group-hover:scale-110", 
+          severityColors[severity]
+        )}>
           <Icon className="w-4 h-4" />
         </div>
       </CardHeader>
       <CardContent>
-        <div className="text-2xl font-bold font-headline">{value}</div>
+        <div className="text-2xl font-bold font-headline group-hover:text-foreground transition-colors">{value}</div>
         {trend && (
           <p className="text-xs text-muted-foreground mt-1">
             {trend}

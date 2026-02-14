@@ -41,24 +41,30 @@ const analyzers = [
 
 export function AppSidebar() {
   return (
-    <Sidebar variant="sidebar" collapsible="icon">
-      <SidebarHeader className="h-16 flex items-center px-6 border-b">
-        <div className="flex items-center gap-2">
-          <ShieldAlert className="w-8 h-8 text-severity-high" />
+    <Sidebar variant="sidebar" collapsible="icon" className="border-r border-border/50">
+      <SidebarHeader className="h-16 flex items-center px-6 border-b border-border/50">
+        <div className="flex items-center gap-2 group cursor-pointer">
+          <div className="p-1.5 bg-severity-high/10 rounded-lg transition-transform group-hover:rotate-12">
+            <ShieldAlert className="w-6 h-6 text-severity-high" />
+          </div>
           <span className="text-xl font-headline font-bold tracking-tight">SentinelAI</span>
         </div>
       </SidebarHeader>
-      <SidebarContent>
+      <SidebarContent className="px-2 py-4">
         <SidebarGroup>
-          <SidebarGroupLabel>Main Navigation</SidebarGroupLabel>
+          <SidebarGroupLabel className="px-4 text-[10px] uppercase tracking-widest font-bold text-muted-foreground/60">Main Navigation</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {mainNav.map((item) => (
                 <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild tooltip={item.title}>
+                  <SidebarMenuButton 
+                    asChild 
+                    tooltip={item.title}
+                    className="h-10 transition-all duration-200 hover:scale-[1.02] hover:translate-x-1 active:scale-[0.98]"
+                  >
                     <Link href={item.url}>
-                      <item.icon />
-                      <span>{item.title}</span>
+                      <item.icon className="w-4 h-4" />
+                      <span className="font-medium">{item.title}</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -67,16 +73,20 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
 
-        <SidebarGroup>
-          <SidebarGroupLabel>Security Analyzers</SidebarGroupLabel>
+        <SidebarGroup className="mt-4">
+          <SidebarGroupLabel className="px-4 text-[10px] uppercase tracking-widest font-bold text-muted-foreground/60">Security Analyzers</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {analyzers.map((item) => (
                 <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild tooltip={item.title}>
+                  <SidebarMenuButton 
+                    asChild 
+                    tooltip={item.title}
+                    className="h-10 transition-all duration-200 hover:scale-[1.02] hover:translate-x-1 active:scale-[0.98]"
+                  >
                     <Link href={item.url}>
-                      <item.icon />
-                      <span>{item.title}</span>
+                      <item.icon className="w-4 h-4" />
+                      <span className="font-medium">{item.title}</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -89,18 +99,26 @@ export function AppSidebar() {
           <SidebarGroupContent>
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton asChild tooltip="History">
+                <SidebarMenuButton 
+                  asChild 
+                  tooltip="History"
+                  className="h-10 transition-all duration-200 hover:scale-[1.02] hover:translate-x-1"
+                >
                   <Link href="/history">
-                    <History />
-                    <span>Audit Log</span>
+                    <History className="w-4 h-4" />
+                    <span className="font-medium">Audit Log</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton asChild tooltip="Settings">
+                <SidebarMenuButton 
+                  asChild 
+                  tooltip="Settings"
+                  className="h-10 transition-all duration-200 hover:scale-[1.02] hover:translate-x-1"
+                >
                   <Link href="/settings">
-                    <Settings />
-                    <span>Settings</span>
+                    <Settings className="w-4 h-4" />
+                    <span className="font-medium">Settings</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>

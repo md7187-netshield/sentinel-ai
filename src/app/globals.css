@@ -28,7 +28,7 @@
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
-    --radius: 0.5rem;
+    --radius: 0.75rem;
     --sidebar-background: 240 10% 4.9%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -47,18 +47,28 @@
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-border transition-colors duration-200;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground selection:bg-primary selection:text-primary-foreground;
   }
 }
 
-.bg-severity-critical { background-color: hsl(var(--severity-critical)); }
-.text-severity-critical { color: hsl(var(--severity-critical)); }
-.bg-severity-high { background-color: hsl(var(--severity-high)); }
-.text-severity-high { color: hsl(var(--severity-high)); }
-.bg-severity-medium { background-color: hsl(var(--severity-medium)); }
-.text-severity-medium { color: hsl(var(--severity-medium)); }
-.bg-severity-low { background-color: hsl(var(--severity-low)); }
-.text-severity-low { color: hsl(var(--severity-low)); }
+@layer utilities {
+  .hover-lift {
+    @apply transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:shadow-black/20;
+  }
+  
+  .premium-card {
+    @apply bg-card border border-border/50 hover:border-border transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5;
+  }
+
+  .bg-severity-critical { background-color: hsl(var(--severity-critical)); }
+  .text-severity-critical { color: hsl(var(--severity-critical)); }
+  .bg-severity-high { background-color: hsl(var(--severity-high)); }
+  .text-severity-high { color: hsl(var(--severity-high)); }
+  .bg-severity-medium { background-color: hsl(var(--severity-medium)); }
+  .text-severity-medium { color: hsl(var(--severity-medium)); }
+  .bg-severity-low { background-color: hsl(var(--severity-low)); }
+  .text-severity-low { color: hsl(var(--severity-low)); }
+}
