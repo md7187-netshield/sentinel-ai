@@ -1,3 +1,5 @@
+"use client";
+
 import { RiskCard } from "@/components/dashboard/risk-card";
 import { IncidentTimeline } from "@/components/dashboard/incident-timeline";
 import { 
