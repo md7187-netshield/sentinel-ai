@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -86,4 +87,16 @@
   .text-severity-medium { color: hsl(var(--severity-medium)); }
   .bg-severity-low { background-color: hsl(var(--severity-low)); }
   .text-severity-low { color: hsl(var(--severity-low)); }
+}
+
+@keyframes scan {
+  0% { left: -100px; }
+  100% { left: 100%; }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(-50%, -50%) translate(0, 0); }
+  25% { transform: translate(-50%, -50%) translate(5px, -5px); }
+  50% { transform: translate(-50%, -50%) translate(-2px, 8px); }
+  75% { transform: translate(-50%, -50%) translate(-6px, -2px); }
 }
