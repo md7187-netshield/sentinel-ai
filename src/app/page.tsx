@@ -18,9 +18,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { 
   ChartContainer, 
   ChartTooltip, 
-  ChartTooltipContent 
+  ChartTooltipContent,
+  type ChartConfig
 } from "@/components/ui/chart";
-import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip, Cell } from "recharts";
+import { Bar, BarChart, XAxis, YAxis, Cell } from "recharts";
 
 const threatData = [
   { name: "Mon", value: 12, color: "hsl(var(--severity-low))" },
@@ -31,6 +32,12 @@ const threatData = [
   { name: "Sat", value: 8, color: "hsl(var(--severity-low))" },
   { name: "Sun", value: 5, color: "hsl(var(--severity-low))" },
 ];
+
+const chartConfig = {
+  value: {
+    label: "Threats",
+  },
+} satisfies ChartConfig;
 
 export default function Dashboard() {
   return (
@@ -93,23 +100,21 @@ export default function Dashboard() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="h-[300px] w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={threatData}>
-                    <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: 'hsl(var(--muted-foreground))'}} />
-                    <YAxis hide />
-                    <Tooltip 
-                      cursor={{fill: 'hsl(var(--accent))'}} 
-                      content={<ChartTooltipContent />}
-                    />
-                    <Bar dataKey="value" radius={[4, 4, 0, 0]}>
-                      {threatData.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={entry.color} />
-                      ))}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
+              <ChartContainer config={chartConfig} className="h-[300px] w-full">
+                <BarChart data={threatData}>
+                  <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: 'hsl(var(--muted-foreground))'}} />
+                  <YAxis hide />
+                  <ChartTooltip 
+                    cursor={{fill: 'hsl(var(--accent))'}} 
+                    content={<ChartTooltipContent />}
+                  />
+                  <Bar dataKey="value" radius={[4, 4, 0, 0]}>
+                    {threatData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.color} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ChartContainer>
             </CardContent>
           </Card>
 
